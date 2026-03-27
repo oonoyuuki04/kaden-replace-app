@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#398e3d",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#151d15",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23398e3d' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto bg-white dark:bg-zinc-900 min-h-screen shadow-xl flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white/80 dark:bg-zinc-900/80 border-b border-primary/10 px-4 py-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+<h1 class="text-lg font-bold">アイテム登録</h1>
+</div>
+<button class="bg-primary text-white px-5 py-1.5 font-bold text-sm hover:opacity-90 transition-opacity rounded-lg">
+                保存
+            </button>
+</header>
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Step 1: Basic Info -->
+<section class="p-4">
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-primary text-white text-xs font-bold px-2 py-0.5 rounded">必須</span>
+<h2 class="text-base font-bold text-slate-700 dark:text-slate-300">Step 1: 基本情報</h2>
+</div>
+<div class="space-y-4">
+<!-- Category -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-500">カテゴリー</label>
+<select class="w-full border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4 rounded-lg">
+<option value="water-purifier">浄水器 (Water Purifier)</option>
+<option value="filter">フィルター</option>
+<option value="other">その他</option>
+</select>
+</div>
+<!-- Maker -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-500">メーカー</label>
+<select class="w-full border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4 rounded-lg">
+<option value="brita">BRITA</option>
+<option value="panasonic">Panasonic</option>
+<option value="cleansui">三菱ケミカル・クリンスイ</option>
+</select>
+</div>
+<!-- Last Exchange Date -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-500">前回の交換日</label>
+<div class="relative">
+<input class="w-full border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4 rounded-lg" type="date" value="2026-01-15"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Collapsible Section: More Details -->
+<section class="mt-2">
+<div class="bg-primary/10 px-4 py-3 flex items-center justify-between cursor-pointer">
+<h3 class="text-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">settings_suggest</span>
+                        詳細設定 (More Details)
+                    </h3>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+<div class="p-4 space-y-4">
+<!-- Product Name -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-500">製品名・型番</label>
+<input class="w-full border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4 rounded-lg" placeholder="例: Maxtra+" type="text" value="Maxtra+"/>
+</div>
+<!-- Cycle -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-slate-500">交換サイクル</label>
+<div class="flex gap-2">
+<input class="flex-1 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4" type="number" value="2"/>
+<select class="w-24 border-primary/20 bg-primary/5 focus:border-primary focus:ring-primary h-12 px-4">
+<option>ヶ月</option>
+<option>日</option>
+<option>年</option>
+</select>
+</div>
+</div>
+<!-- Notification Timing -->
+<div class="flex flex-col gap-2 pt-2">
+<label class="text-sm font-medium text-slate-500">通知タイミング</label>
+<div class="flex flex-wrap gap-4">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary border-primary/30" type="checkbox"/>
+<span class="text-sm">3日前</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary border-primary/30" type="checkbox"/>
+<span class="text-sm">当日</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="rounded text-primary focus:ring-primary border-primary/30" type="checkbox"/>
+<span class="text-sm">1週間前</span>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Search Preview Section -->
+<section class="p-4 mt-4">
+<h3 class="text-sm font-bold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">shopping_cart</span>
+                    価格比較プレビュー
+                </h3>
+<div class="bg-primary/5 p-4 border border-primary/10">
+<div class="flex items-start gap-4 mb-4">
+<div class="w-16 h-16 bg-white rounded-lg border border-slate-200 flex items-center justify-center overflow-hidden">
+<img class="object-contain w-full h-full" data-alt="BRITA Maxtra plus cartridge packaging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGQqE3znQMZjvz1eKRxHVxVTYNxr9G8imkxpEu5bIojHZS3m5KMPOB2Ob9IQjYTpn7AEzAtvwU1qXqJtqc8HLtTDM4Fnkz6U4V7GBESpU1Ii6sWx9qlMus9Z3oxwqMp4DUxSoZlXONoCppMmYTcvvyWk0YHO7ujeNhgEeXPZhoccemckk2RYgwJbgI5MtMiTpG82fRA2oUUvtL7NGaNoihpTeobc-npNgg_DZKwzq4gj3N8qiVlI-2NRW4kf8qr8GuPvFzqX1pock"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-tight">BRITA Maxtra+ Cartridge</p>
+<p class="text-xs text-slate-500">ブリタ マクストラプラス</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-white dark:bg-zinc-800 p-3 rounded-lg shadow-sm border border-slate-100 dark:border-zinc-700">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.5 rounded">Amazon</span>
+<span class="material-symbols-outlined text-xs">open_in_new</span>
+</div>
+<p class="text-lg font-bold text-slate-800 dark:text-slate-100">¥2,980</p>
+</div>
+<div class="bg-white dark:bg-zinc-800 p-3 rounded-lg shadow-sm border border-slate-100 dark:border-zinc-700">
+<div class="flex items-center justify-between mb-1">
+<span class="text-[10px] font-bold text-red-600 bg-red-50 px-1.5 py-0.5 rounded">Rakuten</span>
+<span class="material-symbols-outlined text-xs">open_in_new</span>
+</div>
+<p class="text-lg font-bold text-slate-800 dark:text-slate-100">¥2,880</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 dark:bg-zinc-900/95 border-t border-slate-200 dark:border-zinc-800 flex justify-around items-center py-2 pb-6 z-20"><a class="flex flex-col items-center gap-1 text-slate-400" href="#"><span class="material-symbols-outlined">home</span><span class="text-[10px] font-medium">ホーム</span></a><a class="flex flex-col items-center gap-1 text-slate-400" href="#"><span class="material-symbols-outlined">local_fire_department</span><span class="text-[10px] font-medium">セール</span></a><a class="flex flex-col items-center gap-1 text-slate-400" href="#"><span class="material-symbols-outlined">bar_chart</span><span class="text-[10px] font-medium">統計</span></a><a class="flex flex-col items-center gap-1 text-slate-400" href="#"><span class="material-symbols-outlined">settings</span><span class="text-[10px] font-medium">設定</span></a></nav>
+</div>
+</body></html>

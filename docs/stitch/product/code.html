@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#398e3d",
+                        "accent-orange": "#f97316",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#151d15",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>KaeDoki - Product List</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto bg-white dark:bg-background-dark min-h-screen flex flex-col border-x">
+<!-- Header -->
+<header class="sticky top-0 z-10 bg-white/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-primary/10">
+<div class="flex items-center p-4 gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-lg font-bold flex-1 truncate">BRITA Maxtra+ の消耗品</h1>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<!-- Sort & Filter Bar -->
+<div class="flex gap-3 px-4 pb-4 overflow-x-auto no-scrollbar"><button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 px-4 text-primary hover:bg-primary/20 transition-colors">
+<span class="text-sm font-semibold tracking-tight">最安値順</span>
+<span class="material-symbols-outlined text-[20px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 px-4 text-primary hover:bg-primary/20 transition-colors">
+<span class="text-sm font-semibold tracking-tight">全ショップ</span>
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button></div>
+</header>
+<!-- Product List -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Product Card 1 -->
+<section class="p-4 border-primary/5 border m-4 rounded-lg">
+<div class="flex flex-col gap-4">
+<div class="aspect-video w-full rounded-xl bg-slate-100 bg-cover bg-center overflow-hidden" data-alt="Water filter cartridge multi pack in box" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZgdtOHMNWcfoLm00UP1oFkOdmXFm5cdL_ORJH7Q4rr4IkNvCk9bC2cfMR6qtzdDahmqK1PIe-Me-fKpalAtYe2dgWOCUcczNR9O4LLCxGgiScVa4R5q0pyYDnN2Eg07otkFjIE3H1w4p9cpEOviiI7HZnTSXapUy-H8IQN2ERTpvv2WSCXGvnuF5zFmLXu5R_DbV22_IFb68gYjzMoOTnM7iotnKwXTs7SJsA8KgXRB_7u8YjVJDEe5Lh-YYqB96aeyXHPfmivXw')">
+</div>
+<div class="flex flex-col gap-2"><span class="text-[10px] font-bold text-slate-400">PR</span>
+<div class="flex justify-between items-start gap-2">
+<h2 class="text-lg font-bold leading-tight">BRITA Maxtra+ Cartridge 3-pack</h2>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded text-primary">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="text-sm font-bold">4.5</span>
+</div>
+</div>
+<div class="space-y-1 mt-1">
+<div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+<span class="text-sm">Amazon</span>
+<span class="text-sm font-medium">¥2,980</span>
+</div>
+<div class="flex justify-between items-center text-accent-orange font-bold">
+<span class="text-sm flex items-center gap-1">Rakuten <span class="bg-accent-orange/10 text-[10px] px-1.5 py-0.5 rounded">🔥SALE</span></span>
+<span class="text-base">¥2,180</span>
+</div>
+<div class="flex justify-between items-center text-slate-600 dark:text-slate-400">
+<span class="text-sm">Yahoo!ショッピング</span>
+<span class="text-sm font-medium">Yahoo!ショッピング</span>
+</div>
+</div>
+<button class="w-full mt-2 bg-accent-orange hover:bg-accent-orange/90 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 rounded-lg"><span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+<span>最安値で購入</span></button>
+</div>
+</div>
+</section>
+<!-- Ad Banner -->
+<div class="px-4 py-2">
+<div class="bg-primary/5 border border-primary/10 rounded-xl p-4 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-primary uppercase tracking-wider">Sponsored</span>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">プレミアムにアップグレードして在庫状況をリアルタイムで確認</p>
+</div>
+<span class="material-symbols-outlined text-primary">arrow_forward_ios</span>
+</div>
+</div>
+<!-- Product Card 2 -->
+<section class="p-4 border-primary/5 border mx-4 rounded-lg">
+<div class="flex gap-4">
+<div class="flex-1 flex flex-col gap-2"><span class="text-[10px] font-bold text-slate-400">PR</span>
+<div class="flex items-center gap-1.5 text-slate-500">
+<span class="material-symbols-outlined text-[16px] fill-1 text-primary">star</span>
+<span class="text-xs font-bold">4.1</span>
+</div>
+<h2 class="text-base font-bold leading-tight">Maxtra+ 互換フィルター 6個セット</h2>
+<div class="space-y-0.5 mt-1">
+<p class="text-xs text-slate-600 dark:text-slate-400">Amazon: <span class="font-bold text-slate-900 dark:text-slate-100">¥1,980</span></p>
+<p class="text-xs text-slate-600 dark:text-slate-400">Rakuten: <span class="font-bold text-slate-900 dark:text-slate-100">¥2,100</span></p>
+</div>
+<button class="mt-2 text-xs font-bold text-primary flex items-center gap-1">4件の最安値を比較
+<span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+<div class="size-24 shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="Bulk pack of compatible water filters" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtO0HrQqzGtqoHYM3GlPk-ebyRyE1hRGvPsJlRTlwZb-hXAALyR86g1xBUuPRmvr68JfzpqFi0Nnnr5R6ZdaDx_c9F9ED9v5kAXjx_9xpNokzXL9CRM0y-vb2KUTEUvASm1E2Vi6ASC6Ub4picN_rZP1FVWcIsHNQGuFq_GKCwapR_v8j1ewd1t25dnQYMClxWgdO5mBPKFDtYWXS8mYVPYzsn_GAXR2bF2TKSPqmYnJtShMr06OBzNzvx91wJJhn-Kqdzf6jQ6uY')">
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-background-dark border-t border-primary/10 px-4 pb-6 pt-2 flex justify-between items-center"><a class="flex flex-col items-center gap-1 text-primary flex-1" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">ホーム</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">local_fire_department</span>
+<span class="text-[10px] font-medium">セール</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-[10px] font-medium">統計</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors flex-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">設定</span>
+</a></nav>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

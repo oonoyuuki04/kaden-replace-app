@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "556630629101",
+    "project_id": "kaedoki001",
+    "storage_bucket": "kaedoki001.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:556630629101:android:b0690f6a1331443b708ae4",
+        "android_client_info": {
+          "package_name": "com.kaedoki.kaedoki"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC38NZL67B7Kk3oF1p80pTaMJDm0Y0vQjM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

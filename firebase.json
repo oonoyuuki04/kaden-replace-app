@@ -1,0 +1,27 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "kaedoki001",
+          "appId": "1:556630629101:android:b0690f6a1331443b708ae4",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "kaedoki001",
+          "configurations": {
+            "android": "1:556630629101:android:b0690f6a1331443b708ae4",
+            "ios": "1:556630629101:ios:cc93f28462aa1f1e708ae4",
+            "web": "1:556630629101:web:2ca64c28eb43872b708ae4"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

@@ -1,0 +1,118 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ユーザードキュメント: 本人のみ読み書き
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+      // アイテム: 本人 + 家族メンバー（読み取りのみ）
+      match /items/{itemId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+        allow read: if isFamilyMember(uid);
+
+        match /history/{historyId} {
+          allow read, write: if request.auth != null && request.auth.uid == uid;
+          allow read: if isFamilyMember(uid);
+        }
+      }
+
+      // 設定: 本人のみ
+      match /settings/{settingId} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+
+    // マスタデータ: 全ユーザー読み取り可、書き込みは管理者のみ
+    match /categories/{categoryId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    match /makers/{makerId} {
+      allow read: if request.auth != null;
+      allow create: if false; // Cloud Functions経由のみ（スパム防止）
+      allow update, delete: if isAdmin();
+    }
+
+    // 商品キャッシュ: 全ユーザー読み取り可、書き込みはCloud Functionsのみ
+    match /productCache/{cacheKey} {
+      allow read: if request.auth != null;
+      allow write: if false; // Cloud Functionsのみ（admin SDK使用）
+
+      match /products/{productId} {
+        allow read: if request.auth != null;
+        allow write: if false;
+      }
+    }
+
+    // 集合知データ: 全ユーザー読み取り可
+    match /aggregateData/{dataKey} {
+      allow read: if request.auth != null;
+      allow write: if false; // Cloud Functionsのみ
+    }
+
+    // 価格履歴: 全ユーザー読み取り可（プレミアムはアプリ側で制御）
+    match /priceHistory/{productHash} {
+      allow read: if request.auth != null;
+      allow write: if false;
+
+      match /prices/{priceId} {
+        allow read: if request.auth != null;
+        allow write: if false;
+      }
+    }
+
+    // セールイベント: 全ユーザー読み取り可
+    match /saleEvents/{eventId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // 家族共有
+    match /families/{familyId} {
+      allow read: if isFamilyGroupMember(familyId);
+      allow create: if request.auth != null;
+      allow update, delete: if isFamilyOwner(familyId);
+
+      match /members/{memberId} {
+        allow read: if isFamilyGroupMember(familyId);
+        allow write: if isFamilyOwner(familyId) || request.auth.uid == memberId;
+      }
+    }
+
+    // 分析データ: 書き込みは認証ユーザー、読み取りは管理者のみ
+    match /analytics/clicks/{clickId} {
+      allow create: if request.auth != null;
+      allow read: if isAdmin();
+    }
+
+    // アプリ設定: 全ユーザー読み取り可
+    match /appConfig/{configId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    // ヘルパー関数
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.admin == true;
+    }
+
+    function isFamilyMember(targetUid) {
+      let targetUser = get(/databases/$(database)/documents/users/$(targetUid));
+      let currentUser = get(/databases/$(database)/documents/users/$(request.auth.uid));
+      return targetUser.data.familyId != null &&
+        targetUser.data.familyId == currentUser.data.familyId;
+    }
+
+    function isFamilyGroupMember(familyId) {
+      return exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid));
+    }
+
+    function isFamilyOwner(familyId) {
+      let family = get(/databases/$(database)/documents/families/$(familyId));
+      return family.data.ownerId == request.auth.uid;
+    }
+  }
+}
